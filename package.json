@@ -1,0 +1,44 @@
+{
+  "name": "dsh-dafeiyu-planner",
+  "version": "1.0.0",
+  "description": "大肥鱼桌宠工作手帐是一款 DeepSeek Harness 插件，集成贴边探头等 19 种动态桌宠动作、学术会议投稿 DDL 倒计时、日程管理与智能提醒，能够根据模型回复自动切换动作、展示对话气泡，并通过独立桌宠在桌面持续陪伴和提醒用户完成每日工作计划。",
+  "type": "module",
+  "main": "./host/index.js",
+  "exports": {
+    ".": "./host/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "art",
+    "vendor",
+    "src",
+    "lib",
+    "host",
+    "tools",
+    "tests",
+    "desktop",
+    "cordis.patch.yml",
+    "README.md",
+    "Preview.html",
+    "Example.txt",
+    "assets"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0-0 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node tools/build.js"
+  },
+  "icon": "./assets/icon.png"
+}

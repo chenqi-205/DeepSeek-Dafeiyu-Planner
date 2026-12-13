@@ -1,0 +1,22 @@
+# Local dependencies and caches
+node_modules/
+.cache/
+__pycache__/
+*.py[cod]
+*.log
+
+# Desktop files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local plans, live session metadata and credentials
+.dsh/
+*.sqlite
+*.sqlite-*
+live-*.json
+pet-position.json
+.env
+.env.*
+*.pem
+*.key

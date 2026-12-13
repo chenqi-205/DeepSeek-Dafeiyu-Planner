@@ -1,0 +1,14 @@
+{
+  "type": "module",
+  "name": "dafeiyu-companion-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "大肥鱼独立桌面窗口",
+  "main": "main.cjs",
+  "dependencies": {
+    "electron": "45.6.2"
+  },
+  "scripts": {
+    "start": "electron ."
+  }
+}

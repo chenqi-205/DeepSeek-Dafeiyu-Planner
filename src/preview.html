@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="__FISH_ICON__">
+<title>大肥鱼的工作手帐 · V1.0</title>
+<style>/* CSS */</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="brand">
+   <img class="brand-face" src="__FISH_ICON__" alt="">
+   <b>大肥鱼</b><span>桌宠手帐 · V1.0</span>
+  </div>
+  <nav>
+   <button id="floating" aria-pressed="false" title="显示可拖动的桌宠"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><rect x="10" y="10" width="9" height="7" rx="1.6" fill="currentColor" stroke="none"/></svg><span>显示悬浮窗</span></button>
+   <button id="findDDL" title="查询 CCFDDL 会议截止时间">查会议 DDL</button>
+   <button id="plan"><img class="plan-face" src="__FISH_ICON__" alt="">工作手帐</button>
+  </nav>
+ </header>
+ <section class="stage" data-current="daze">
+  <svg class="waves" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+   <path fill="#ffffff" opacity=".38" d="M0 365Q100 311 271 357T576 364C860 264 957 428 1200 287V420H0Z"/>
+   <path fill="#fff" opacity=".44" d="M0 396C367 299 510 465 727 363S1016 405 1200 343V420H0Z"/>
+   <path fill="none" stroke="white" opacity=".8" stroke-width="1.8" d="M0 331Q100 310 290 369T616 360C899 263 970 470 1200 305"/>
+  </svg>
+  <div class="copy">
+   <div class="badge"><i></i><span id="scene"></span></div>
+   <h1><span id="line1"></span><br><em id="line2"></em></h1>
+   <p id="subtitle"></p>
+   <div id="sayEdit" class="editRow" hidden>
+     <label for="say">在气泡里试说一句</label>
+     <textarea id="say" rows="2" maxlength="5000" placeholder="输入一段文字，看看大肥鱼会怎么说">收到！我们先对齐论文实验，下午两点开组会。</textarea>
+     <button id="stream" type="button">逐字播放</button>
+   </div>
+   <div id="timeEdit" class="editRow" hidden><label for="meeting">预览会议或投稿倒计时</label>
+    <div class="deadline-fields">
+      <input maxlength="80" id="meeting" aria-label="会议或截止事项" value="会议投稿 DDL">
+      <select id="minutes" aria-label="倒计时长度"><option value="273600">3 天 4 小时</option><option value="604800">7 天</option><option value="2592000">30 天</option><option value="86400">1 天</option><option value="3600">1 小时</option><option value="300">5 分钟</option><option value="60">1 分钟</option><option value="10">10 秒</option><option value="custom">指定日期</option></select>
+      <input type="datetime-local" id="target" step="1" aria-label="目标日期和时刻"><button type="button" id="resetTime">重置</button>
+    </div>
+   </div>
+   <div class="controls">
+    <button type="button" id="tryEdge" hidden>试试贴边</button>
+    <button id="follow" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span>跟随计划</span></button>
+    <button id="replay"><svg viewBox="0 0 24 24"><path d="M5 10a8 8 0 1 1 .4 5M5 4v6h6"/></svg>重播动作</button>
+   </div>
+  </div>
+  <div class="hero" id="hero" tabindex="-1">
+   <div class="orb"></div>
+   <div class="orb small"></div>
+   <div class="orb tiny"></div>
+   <div class="sun"></div>
+   <div id="demoBalloon" aria-label="大肥鱼的对话框" tabindex="0" hidden></div>
+   <div class="peek-sky" aria-hidden="true"><span></span><span></span><span></span></div>
+   <div id="picture"></div>
+   <div class="peek-tip">被你发现啦！</div>
+  </div>
+ </section>
+ <div class="player" id="player">
+   <button id="play" type="button">暂停</button>
+   <div id="scrub" role="group" aria-label="选择动作帧"></div>
+   <output id="pos">01 / 12</output>
+   <button id="step" type="button" aria-label="下一帧">下一帧</button>
+ </div>
+ <section class="modes">
+  <div class="mhead"><h2>动作预览</h2><span class="total">19</span><span id="active-note">点击切换动作</span><button id="poster" type="button">保存动作总览</button></div>
+  <div id="gallery"></div>
+ </section>
+ <footer><div><i></i><span id="upcoming"></span></div><small>计划保存在本机 · 会议数据可手动联网更新</small></footer>
+</main>
+<!-- CELLS -->
+<script>(()=>{/* SCRIPT */})()</script>
+</body></html>
